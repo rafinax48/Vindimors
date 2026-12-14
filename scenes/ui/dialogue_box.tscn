@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1_dialogue_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dialogue_ornament_top.svg" id="2_ornament_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dialogue_ornament_bottom.svg" id="3_ornament_bottom"]
+
+[sub_resource type="Gradient" id="Gradient_band_fade"]
+offsets = PackedFloat32Array(0, 0.18, 0.8, 1)
+colors = PackedColorArray(0.01, 0.01, 0.03, 0, 0.01, 0.01, 0.03, 0.82, 0.01, 0.01, 0.03, 0.82, 0.01, 0.01, 0.03, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_band"]
+gradient = SubResource("Gradient_band_fade")
+width = 64
+height = 128
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_gothic_serif"]
+font_names = PackedStringArray("Georgia", "Palatino Linotype", "Times New Roman", "serif")
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_dialogue_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueBand" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 176.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BandBackdrop" type="TextureRect" parent="Root/DialogueBand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_band")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ContentMargin" type="MarginContainer" parent="Root/DialogueBand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/DialogueBand/ContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TopOrnament" type="TextureRect" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+custom_minimum_size = Vector2(210, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_ornament_top")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerLabel" type="Label" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.88, 0.88)
+theme_override_fonts/font = SubResource("SystemFont_gothic_serif")
+theme_override_font_sizes/font_size = 10
+text = "Speaker"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="RichTextLabel" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.96, 0.96, 0.99, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_gothic_serif")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = false
+text = ""
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 3
+
+[node name="BottomOrnament" type="TextureRect" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_ornament_bottom")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContinueHint" type="Label" parent="Root/DialogueBand/ContentMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.75, 0.85, 0.75)
+theme_override_fonts/font = SubResource("SystemFont_gothic_serif")
+theme_override_font_sizes/font_size = 9
+text = "▾  [E]"
+horizontal_alignment = 1

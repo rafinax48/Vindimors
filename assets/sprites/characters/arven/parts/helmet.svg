@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Helmet</title>
+  <g id="helmet">
+    <path d="M43 32 C34 25 30 15 34 7 C37 13 42 19 50 24 Z"
+          fill="#7e8796" stroke="#090a0f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M35 10 C34 16 37 22 44 28" fill="none" stroke="#a8b2c4" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M76 26 L84 19 L83 24 L89 24 L84 29 L87 33 L78 36 Z"
+          fill="#636b7a" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M37 56 C35 34 45 19 60 18 C75 19 85 33 84 55 L81 74 L71 82 L66 76 L63 58 L60 55 L57 58 L54 76 L49 82 L39 74 Z"
+          fill="#7e8796" stroke="#090a0f" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M38 55 C36 36 45 21 57 20 L55 47 L49 80 L40 73 Z" fill="#4b5260"/>
+    <path d="M62 21 C73 22 81 33 81 51" fill="none" stroke="#a8b2c4" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M44 45 C50 42 56 46 60 53 C64 46 70 42 76 45 L74 73 C68 83 52 83 46 73 Z"
+          fill="#050508" stroke="#090a0f" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M57 24 L60 19 L63 24 L62 56 L60 61 L58 56 Z"
+          fill="#8e97a8" stroke="#090a0f" stroke-width="2.4" stroke-linejoin="round"/>
+    <g id="weary-eyes">
+      <path d="M46 55 C49 54 55 56 57 59 C54 62 48 60 46 55 Z" fill="#f2b33d"/>
+      <path d="M49 56.5 C51 56.5 53.5 57.5 55 58.8" fill="none" stroke="#fff0a6" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M75 55 C72 54 66 56 64 59 C67 62 73 60 75 55 Z" fill="#f2b33d"/>
+      <path d="M72 56.5 C70 56.5 67.5 57.5 66 58.8" fill="none" stroke="#fff0a6" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <path d="M77 27 L71 34 L73 39 L67 44 M71 34 L66 35"
+          fill="none" stroke="#090a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 37 L47 41" fill="none" stroke="#090a0f" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>

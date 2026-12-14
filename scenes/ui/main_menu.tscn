@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_main_menu_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.06, 0.07, 0.12, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.82, 0.94, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 1)
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="PillarLeft" type="ColorRect" parent="Decorations"]
+offset_left = 48.0
+offset_right = 104.0
+offset_bottom = 360.0
+color = Color(0.07, 0.09, 0.15, 1)
+
+[node name="PillarRight" type="ColorRect" parent="Decorations"]
+offset_left = 536.0
+offset_right = 592.0
+offset_bottom = 360.0
+color = Color(0.07, 0.09, 0.15, 1)
+
+[node name="CenterBeam" type="Polygon2D" parent="Decorations"]
+color = Color(0.45, 0.62, 0.92, 0.11)
+polygon = PackedVector2Array(250, 0, 390, 0, 465, 360, 175, 360)
+
+[node name="AmbientDust" type="CPUParticles2D" parent="Decorations"]
+position = Vector2(320, 180)
+amount = 28
+lifetime = 6.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(310, 170)
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(0.78, 0.88, 1, 0.35)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Layout/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "VINDIMORS"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="CenterContainer/Layout/TitleBox"]
+custom_minimum_size = Vector2(180, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.62, 0.72, 0.9, 0.75)
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/Layout/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.74, 0.88, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "Vindicta et Mors"
+horizontal_alignment = 1
+
+[node name="MainButtons" type="VBoxContainer" parent="CenterContainer/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="StartButton" type="Button" parent="CenterContainer/Layout/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mulai Permainan"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/Layout/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pengaturan Audio"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/Layout/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Keluar"
+
+[node name="SettingsPanel" type="PanelContainer" parent="CenterContainer/Layout"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Layout/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Layout/SettingsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SettingsTitle" type="Label" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.5, 1)
+text = "Pengaturan Audio"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/Layout/SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Kembali"
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -24.0
+offset_right = -10.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.55, 0.62, 0.76, 0.8)
+theme_override_font_sizes/font_size = 10
+text = "v0.2.0 | Godot 4.7.2"
+horizontal_alignment = 2

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 160" width="56" height="160">
+  <title>Arven - Gnarled Broken Spear Crutch</title>
+
+  <!-- Gnarled organic wooden shaft reaching floor at y=152 -->
+  <g id="spear-shaft">
+    <path d="M25 30 C27 52 23 76 26 102 C28 122 25 138 26 151 L31 151 C30 138 33 122 31 102 C28 76 32 52 30 30 Z"
+          fill="#5c3e28" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Left-side dark bark shadow & right highlight -->
+    <path d="M25.5 34 C27 56 24 78 26.5 104 C28 122 26 138 26.5 150 L28 150 C27.5 138 29.5 122 28 104 C25.5 78 28.5 56 27 34 Z"
+          fill="#3d281a"/>
+    <path d="M29.5 40 C30.5 60 28.5 82 30.5 104" fill="none" stroke="#7d563a" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Worn iron-capped crutch ferrule at bottom -->
+    <path d="M24 148 L33 148 L32 153 L25 153 Z" fill="#4e5666" stroke="#090a0f" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Tattered cloth wrap grip around hand height (y=80..104) -->
+  <g id="grip-wrap">
+    <path d="M23 79 C27 78 30 78 33 80 L34 103 C30 105 26 104 23 102 Z"
+          fill="#332e3b" stroke="#090a0f" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M23.5 85 L33 87 M24 91 L33.5 93 M23.5 97 L33 99"
+          stroke="#5f586b" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Snapped jagged iron spearhead & cross-lug -->
+  <g id="broken-spearhead">
+    <path d="M20 28 C25 27 31 27 36 28 L35 33 C30 32 26 32 21 33 Z"
+          fill="#7a8394" stroke="#090a0f" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M23 28 L22 14 L27 18 L31 8 L34 17 L33 28 Z"
+          fill="#a8b2c4" stroke="#090a0f" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M24 27 L23 16 L28 19 L28 27 Z" fill="#636b7a"/>
+  </g>
+</svg>

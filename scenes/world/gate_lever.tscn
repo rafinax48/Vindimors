@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/gate_lever.gd" id="1_lever_script"]
+[ext_resource type="Script" path="res://scripts/components/Hurtbox.gd" id="2_hurtbox_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(22, 24)
+
+[node name="GateLever" type="Node2D"]
+script = ExtResource("1_lever_script")
+
+[node name="Base" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 8.0
+color = Color(0.24, 0.27, 0.35, 1)
+
+[node name="Arm" type="Node2D" parent="."]
+position = Vector2(0, -4)
+rotation = -0.610865
+
+[node name="Shaft" type="ColorRect" parent="Arm"]
+offset_left = -2.0
+offset_top = -18.0
+offset_right = 2.0
+color = Color(0.55, 0.6, 0.72, 1)
+
+[node name="Tip" type="ColorRect" parent="Arm"]
+offset_left = -4.0
+offset_top = -22.0
+offset_right = 4.0
+offset_bottom = -16.0
+color = Color(0.55, 0.78, 0.96, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -12)
+script = ExtResource("2_hurtbox_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Back Arm</title>
+  <g id="arms-back">
+    <path d="M47 84 C38 92 34 102 35 112 L42 113 C42 104 45 97 51 91 Z"
+          fill="#1f2430" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M32 111 C31 116 36 119 41 117 C44 115 43 110 38 109 Z"
+          fill="#2d3342" stroke="#090a0f" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

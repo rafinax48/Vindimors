@@ -1,0 +1,56 @@
+{
+  "start": "intro",
+  "nodes": {
+    "intro": {
+      "speaker": "Penjaga Reruntuhan",
+      "text": "Berhenti, pengembara. Gerbang makam ini hanya terbuka bagi mereka yang tahu mengapa mereka masih bernapas.",
+      "next": "question"
+    },
+    "question": {
+      "speaker": "Penjaga Reruntuhan",
+      "text": "Katakan padaku... apakah kau datang membawa ampunan, atau hanya haus balas dendam?",
+      "choices": [
+        {
+          "text": "Aku datang untuk membalas dendam.",
+          "to": "revenge_reply",
+          "revenge": 1,
+          "set_flag": "chose_revenge_intro"
+        },
+        {
+          "text": "Aku tidak ingin lagi ada darah tumpah.",
+          "to": "mercy_reply",
+          "mercy": 1,
+          "set_flag": "chose_mercy_intro"
+        },
+        {
+          "text": "Bukan urusanmu. Minggir.",
+          "to": "hostile_reply",
+          "revenge": 1
+        }
+      ]
+    },
+    "revenge_reply": {
+      "speaker": "Penjaga Reruntuhan",
+      "text": "Mata yang dingin... Vindicta memang selalu memanggil kematian. Buktikan tekadmu di medan laga nanti.",
+      "next": "end_battle_hook"
+    },
+    "mercy_reply": {
+      "speaker": "Penjaga Reruntuhan",
+      "text": "Ampunan di tempat segelap ini adalah barang langka. Semoga hatimu tidak hancur sebelum fajar.",
+      "next": "end"
+    },
+    "hostile_reply": {
+      "speaker": "Penjaga Reruntuhan",
+      "text": "Sombong. Jika pedang adalah satu-satunya bahasa yang kau pahami, maka bersiaplah.",
+      "next": "end_battle_hook"
+    },
+    "end_battle_hook": {
+      "end": true,
+      "action": "ready_for_battle"
+    },
+    "end": {
+      "end": true,
+      "action": ""
+    }
+  }
+}

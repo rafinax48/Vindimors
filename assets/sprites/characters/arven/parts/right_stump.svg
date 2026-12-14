@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Severed Right Stump</title>
+  <g id="severed-right-leg">
+    <path d="M62 111 L75 111 L74 126 L62 126 Z" fill="#1b202b" stroke="#090a0f" stroke-width="2.8"/>
+    <path d="M61 124 C66 123 73 123 76 125 L75 135 C72 138 64 138 61 134 Z"
+          fill="#d9cfbe" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M62 130 C67 132 72 131 75 130 L74 135 C70 137 65 137 62 134 Z" fill="#a89b86"/>
+    <path d="M62 127 C67 128 71 127 75 126 M62 131 C67 133 71 132 75 131"
+          fill="none" stroke="#090a0f" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M65 126 C68 127 69 130 66 131 C63 130 63 127 65 126 Z" fill="#8a1c24"/>
+    <path d="M71 131 C73 132 74 135 71 136 C69 135 69 132 71 131 Z" fill="#8a1c24"/>
+    <path d="M68 137 C69 140 70 142 68 144 C66 142 67 140 68 137 Z"
+          fill="#9e1c2b" stroke="#090a0f" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
+[ext_resource type="Script" path="res://scripts/components/Hitbox.gd" id="2_hitbox_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+size = Vector2(28, 22)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Cloak" type="ColorRect" parent="VisualRoot"]
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 7.0
+offset_bottom = 13.0
+color = Color(0.18, 0.2, 0.28, 1)
+
+[node name="Head" type="ColorRect" parent="VisualRoot"]
+offset_left = -6.0
+offset_top = -13.0
+offset_right = 6.0
+offset_bottom = -2.0
+color = Color(0.95, 0.96, 1, 1)
+
+[node name="HornLeft" type="ColorRect" parent="VisualRoot"]
+offset_left = -6.0
+offset_top = -17.0
+offset_right = -3.0
+offset_bottom = -13.0
+color = Color(0.95, 0.96, 1, 1)
+
+[node name="HornRight" type="ColorRect" parent="VisualRoot"]
+offset_left = 3.0
+offset_top = -17.0
+offset_right = 6.0
+offset_bottom = -13.0
+color = Color(0.95, 0.96, 1, 1)
+
+[node name="EyeLeft" type="ColorRect" parent="VisualRoot"]
+offset_left = -1.0
+offset_top = -9.0
+offset_right = 1.0
+offset_bottom = -6.0
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="EyeRight" type="ColorRect" parent="VisualRoot"]
+offset_left = 3.0
+offset_top = -9.0
+offset_right = 5.0
+offset_bottom = -6.0
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="SlashPivot" type="Node2D" parent="."]
+
+[node name="SlashHitbox" type="Area2D" parent="SlashPivot"]
+position = Vector2(20, 0)
+script = ExtResource("2_hitbox_script")
+damage = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlashPivot/SlashHitbox"]
+shape = SubResource("RectangleShape2D_slash")
+
+[node name="SlashArc" type="Polygon2D" parent="SlashPivot"]
+visible = false
+color = Color(0.95, 0.98, 1, 0.92)
+polygon = PackedVector2Array(6, -12, 22, -10, 34, 0, 22, 10, 6, 12, 18, 6, 23, 0, 18, -6)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_left = 0
+limit_top = 0
+limit_right = 960
+limit_bottom = 360

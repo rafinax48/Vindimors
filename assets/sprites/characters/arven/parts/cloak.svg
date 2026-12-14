@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Cloak</title>
+  <g id="cloak-back">
+    <path d="M52 80 C34 86 24 98 18 118 L27 115 L31 128 L41 119 L47 125 L56 114 Z"
+          fill="#191f2d" stroke="#090a0f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M44 88 C36 94 29 104 26 113" fill="none" stroke="#2c354a" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>

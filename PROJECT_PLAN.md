@@ -18,6 +18,9 @@ Dokumen ini menjadi sumber kebenaran utama (*Single Source of Truth*) mengenai k
   - Selalu gunakan *static typing* (contoh: `var speed: float = 120.0`, `func take_damage(amount: int) -> void:`).
   - Gunakan `@export` untuk variabel yang perlu diatur di Inspector dan `@onready` untuk referensi node.
   - Gunakan *Typed Signals* (`signal health_changed(new_hp: int)`) untuk komunikasi antar-komponen agar tidak terjadi ketergantungan kaku (*tight coupling*).
+- **Standar UI & Interaksi (Gaya Gotik ala *Hollow Knight*):**
+  - Semua dialog, monolog, prompt interaksi, pilihan menu, dan pesan sistem **wajib** memakai estetika gotik minimalis: tanpa bingkai kotak kaku/tebal, gunakan pita gelap transparan bergradasi lembut, ornamen sulur/filigree putih simetris (`assets/sprites/ui/dialogue_ornament_top.svg` & `dialogue_ornament_bottom.svg`), tipografi serif klasik (`Georgia` / `Palatino Linotype` / `Times New Roman`), transisi *fade* halus, serta aksen pilihan `✦` berlatar transparan.
+  - Posisi *message bar* dialog berada di bagian atas layar agar tidak menutupi karakter, NPC, atau teks petunjuk di bagian bawah.
 
 ## 3. Struktur Direktori Proyek
 ```text

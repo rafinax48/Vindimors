@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/soul.gd" id="1_soul_script"]
+[ext_resource type="Script" path="res://scripts/components/Hurtbox.gd" id="2_hurtbox_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_soul"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(8, 8)
+
+[node name="Soul" type="CharacterBody2D"]
+script = ExtResource("1_soul_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_soul")
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+color = Color(0.95, 0.18, 0.25, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("2_hurtbox_script")
+invincibility_duration = 0.7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

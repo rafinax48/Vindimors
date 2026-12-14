@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Sound Left Leg</title>
+  <g id="left-leg">
+    <path d="M46 111 L58 111 L57 128 L46 128 Z" fill="#1b202b" stroke="#090a0f" stroke-width="2.8"/>
+    <path d="M45 127 C43 135 45 144 45 148 L43 152 L62 152 C62 148 58 146 56 144 L57 127 Z"
+          fill="#7a8394" stroke="#090a0f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M46 129 L49 129 L49 149 L45 150 Z" fill="#4e5666"/>
+    <path d="M53 130 C54 136 54 142 53 145" fill="none" stroke="#a8b2c4" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M44 123 C48 119 56 119 59 123 L57 131 C53 133 48 133 45 130 Z"
+          fill="#8e97a8" stroke="#090a0f" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M48 123 C51 121 55 121 57 124" fill="none" stroke="#c3ccde" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

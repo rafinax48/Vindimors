@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Front Arm</title>
+  <g id="pauldron-and-arm">
+    <path d="M71 84 C80 88 87 95 92 102 L86 107 C81 101 75 95 68 92 Z"
+          fill="#1f2430" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M84 98 L91 96 L94 102 L88 106 Z" fill="#636b7a" stroke="#090a0f" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="93" cy="105" r="4.5" fill="#2d3342" stroke="#090a0f" stroke-width="2.4"/>
+    <path d="M67 80 C75 76 84 81 84 91 L72 92 L66 86 Z"
+          fill="#8e97a8" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M71 81 C76 79 80 82 81 86" fill="none" stroke="#c3ccde" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

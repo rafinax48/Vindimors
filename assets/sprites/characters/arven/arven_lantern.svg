@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 76" width="56" height="76">
+  <title>Arven - Hollow Knight Gothic Lantern</title>
+
+  <!-- Ornate gothic handle ring -->
+  <g id="hanging-ring">
+    <circle cx="28" cy="11" r="6" fill="none" stroke="#090a0f" stroke-width="4"/>
+    <circle cx="28" cy="11" r="6" fill="none" stroke="#7a8394" stroke-width="1.8"/>
+    <path d="M22 17 C20 14 21 10 24 9 M34 17 C36 14 35 10 32 9"
+          fill="none" stroke="#090a0f" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Curved spire gothic cap -->
+  <g id="lantern-cap">
+    <path d="M28 14 C32 21 39 26 43 29 L13 29 C17 26 24 21 28 14 Z"
+          fill="#4b5260" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M28 16 C25 22 20 26 16 28 L28 28 Z" fill="#323742"/>
+  </g>
+
+  <!-- Tapered glowing amber glass chamber -->
+  <g id="lantern-glow">
+    <path d="M16 29 L40 29 L37 61 L19 61 Z"
+          fill="#f5b841" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Inner organic flame -->
+    <path d="M28 34 C33 40 34 49 31 56 L25 56 C22 49 23 40 28 34 Z" fill="#fff2b8"/>
+    <ellipse cx="28" cy="48" rx="3.2" ry="5.5" fill="#ffffff" opacity="0.88"/>
+  </g>
+
+  <!-- Curved wrought-iron cage ribs & tapered base -->
+  <g id="lantern-cage">
+    <path d="M22 29 C21 40 21 50 22 61 M34 29 C35 40 35 50 34 61"
+          fill="none" stroke="#090a0f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M17 44 C24 45 32 45 39 44" fill="none" stroke="#090a0f" stroke-width="2"/>
+    <path d="M15 61 L41 61 L37 68 L19 68 Z"
+          fill="#3a4052" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M28 68 L28 72" stroke="#090a0f" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

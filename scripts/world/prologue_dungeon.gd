@@ -227,15 +227,19 @@ func _on_leg_collapse_entered(body: Node2D) -> void:
 
 	spear_pickup.set_interact_enabled(true)
 	arven.can_move = true
-	_set_objective("Ambil tombak patah di dekatmu")
+	_set_objective("Ngesot ke tombak patah di depanmu")
 
 
 func _play_scene_5_take_spear() -> void:
 	arven.can_move = false
 	spear_pickup_visual.visible = false
-	arven.set_collapsed(false)
-	arven.set_crutch_equipped(true)
 	cell_blocker_col.set_deferred("disabled", true)
+	_show_cue("[Arven menancapkan tombak patah dan memaksa dirinya berdiri...]", 2.8)
+
+	await arven.play_stand_up_with_crutch()
+	if not is_inside_tree():
+		return
+
 	_show_cue("[Ketukan tombak patah di lantai batu...]", 3.2)
 
 	await get_tree().create_timer(0.3).timeout

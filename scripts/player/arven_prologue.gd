@@ -38,10 +38,13 @@ var has_lantern: bool = false
 
 var _facing: float = 1.0
 var _limp_phase: float = 0.0
+var _crawl_phase: float = 0.0
 var _idle_phase: float = 0.0
 var _flicker_phase: float = 0.0
 var _is_collapsed: bool = false
+var _is_standing_up: bool = false
 var _dust_armed: bool = false
+var _crawl_dust_armed: bool = false
 var _prev_vel_x: float = 0.0
 var _lantern_angle: float = 0.0
 var _lantern_ang_vel: float = 0.0
@@ -66,14 +69,23 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	var dir: float = 0.0
-	if can_move and not _is_collapsed and GameState.current_mode == GameState.Mode.EXPLORATION:
+	if can_move and not _is_standing_up and GameState.current_mode == GameState.Mode.EXPLORATION:
 		dir = Input.get_axis("move_left", "move_right")
 
 	_idle_phase = fposmod(_idle_phase + delta * 2.2, TAU)
 
-	if _is_collapsed:
+	if _is_standing_up:
 		velocity.x = 0.0
-		_apply_collapse_pose(delta)
+	elif _is_collapsed:
+		if dir != 0.0:
+			_facing = signf(dir)
+			visual_root.scale.x = _facing
+			_crawl_phase = fposmod(_crawl_phase + delta * 5.2, TAU)
+			var drag_factor: float = _apply_floor_crawl_pose(delta)
+			velocity.x = dir * crawl_speed * drag_factor
+		else:
+			velocity.x = 0.0
+			_apply_collapse_pose(delta)
 	elif dir != 0.0:
 		_facing = signf(dir)
 		visual_root.scale.x = _facing
@@ -124,6 +136,62 @@ func set_crutch_equipped(equipped: bool) -> void:
 
 func set_collapsed(collapsed: bool) -> void:
 	_is_collapsed = collapsed
+
+
+func play_stand_up_with_crutch() -> void:
+	_is_standing_up = true
+	set_crutch_equipped(true)
+
+	# Stage 1: Plant the broken spear into the stone floor and brace
+	var t_plant: Tween = create_tween().set_parallel(true)
+	t_plant.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t_plant.tween_property(back_arm_pivot, "rotation", -0.38, 0.38)
+	t_plant.tween_property(spear_pivot, "rotation", 0.32, 0.38)
+	t_plant.tween_property(torso_pivot, "rotation", 0.52, 0.38)
+	t_plant.tween_property(helmet_pivot, "rotation", 0.32, 0.38)
+	step_dust.restart()
+	step_dust.emitting = true
+	await t_plant.finished
+	if not is_inside_tree():
+		return
+
+	# Stage 2: Strain halfway up while leaning weight onto the spear
+	var t_push: Tween = create_tween().set_parallel(true)
+	t_push.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	t_push.tween_property(rig_root, "position:y", -2.0, 0.65)
+	t_push.tween_property(rig_root, "scale", Vector2(REST_RIG_SCALE * 1.03, REST_RIG_SCALE * 0.97), 0.32)
+	t_push.tween_property(left_leg_pivot, "rotation", -0.24, 0.65)
+	t_push.tween_property(left_knee_pivot, "rotation", 0.42, 0.65)
+	t_push.tween_property(torso_pivot, "rotation", 0.22, 0.65)
+	t_push.tween_property(helmet_pivot, "rotation", 0.14, 0.65)
+	t_push.tween_property(back_arm_pivot, "rotation", 0.08, 0.65)
+	t_push.tween_property(spear_pivot, "rotation", -0.06, 0.65)
+	step_dust.restart()
+	step_dust.emitting = true
+	await t_push.finished
+	if not is_inside_tree():
+		return
+
+	# Stage 3: Rise into steady standing posture holding the spear crutch
+	var t_rise: Tween = create_tween().set_parallel(true)
+	t_rise.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t_rise.tween_property(rig_root, "position:y", REST_RIG_Y, 0.48)
+	t_rise.tween_property(rig_root, "scale", Vector2(REST_RIG_SCALE, REST_RIG_SCALE), 0.48)
+	t_rise.tween_property(left_leg_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(left_knee_pivot, "rotation", 0.04, 0.48)
+	t_rise.tween_property(right_stump_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(torso_pivot, "rotation", 0.03, 0.48)
+	t_rise.tween_property(helmet_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(back_arm_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(spear_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(front_arm_pivot, "rotation", 0.0, 0.48)
+	t_rise.tween_property(front_elbow_pivot, "rotation", 0.0, 0.48)
+	await t_rise.finished
+	if not is_inside_tree():
+		return
+
+	_is_collapsed = false
+	_is_standing_up = false
 
 
 func set_lantern_offset(offset: Vector2, duration: float = 0.5) -> void:
@@ -232,22 +300,62 @@ func _apply_idle_pose(delta: float) -> void:
 	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, breath_lag * 0.04, blend)
 
 
+func _apply_floor_crawl_pose(delta: float) -> float:
+	var blend: float = minf(1.0, 12.0 * delta)
+	var s: float = sin(_crawl_phase)
+	var pull: float = maxf(0.0, s)
+	var reach: float = maxf(0.0, -s)
+	var drag_factor: float = 0.45 + 0.95 * pow(pull, 1.3)
+
+	# Low dragged torso with labored heave when pulling forward
+	rig_root.position.y = lerpf(rig_root.position.y, 2.8 - pull * 1.4, blend)
+	rig_root.scale.x = lerpf(rig_root.scale.x, REST_RIG_SCALE * (1.05 - pull * 0.03), blend)
+	rig_root.scale.y = lerpf(rig_root.scale.y, REST_RIG_SCALE * (0.95 + pull * 0.03), blend)
+
+	# Reaching arms scrape and pull across the dungeon floor
+	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, 0.65 - reach * 0.85 + pull * 0.25, blend)
+	spear_pivot.rotation = lerpf(spear_pivot.rotation, -0.25, blend)
+	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, 0.55 - reach * 0.78 + pull * 0.30, blend)
+	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, 0.45 + pull * 0.35 - reach * 0.25, blend)
+
+	# Good leg pushes/drags behind while injured stump trails low
+	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, -0.78 + pull * 0.34, blend)
+	left_leg_pivot.position.y = lerpf(left_leg_pivot.position.y, REST_LEFT_LEG_Y, blend)
+	left_knee_pivot.rotation = lerpf(left_knee_pivot.rotation, 1.05 - pull * 0.28, blend)
+	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, -0.32 + pull * 0.14, blend)
+
+	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.50 + pull * 0.10, blend)
+	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y + pull * 1.2, blend)
+	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, 0.24 - pull * 0.12, blend)
+
+	if pull > 0.75 and not _crawl_dust_armed:
+		_crawl_dust_armed = true
+		step_dust.restart()
+		step_dust.emitting = true
+	elif pull < 0.25:
+		_crawl_dust_armed = false
+
+	return drag_factor
+
+
 func _apply_collapse_pose(delta: float) -> void:
 	var blend: float = minf(1.0, 11.0 * delta)
-	rig_root.position.y = lerpf(rig_root.position.y, 2.5, blend)
-	rig_root.scale.x = lerpf(rig_root.scale.x, REST_RIG_SCALE * 1.04, blend)
-	rig_root.scale.y = lerpf(rig_root.scale.y, REST_RIG_SCALE * 0.96, blend)
-	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, 0.35, blend)
+	var pant: float = sin(_idle_phase * 2.1)
+	var pant_lag: float = sin(_idle_phase * 2.1 - 0.5)
+	rig_root.position.y = lerpf(rig_root.position.y, 2.5 + pant * 0.35, blend)
+	rig_root.scale.x = lerpf(rig_root.scale.x, REST_RIG_SCALE * (1.04 - pant * 0.015), blend)
+	rig_root.scale.y = lerpf(rig_root.scale.y, REST_RIG_SCALE * (0.96 + pant * 0.015), blend)
+	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, 0.35 + pant * 0.04, blend)
 	spear_pivot.rotation = lerpf(spear_pivot.rotation, -0.25, blend)
 	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, -0.68, blend)
 	left_leg_pivot.position.y = lerpf(left_leg_pivot.position.y, REST_LEFT_LEG_Y, blend)
 	left_knee_pivot.rotation = lerpf(left_knee_pivot.rotation, 0.95, blend)
 	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, -0.22, blend)
-	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.44, blend)
-	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y, blend)
-	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, 0.30, blend)
-	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, 0.25, blend)
-	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, 0.35, blend)
+	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.44 + pant * 0.045, blend)
+	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y + pant * 0.6, blend)
+	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, 0.30 + pant_lag * 0.05, blend)
+	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, 0.25 + pant * 0.04, blend)
+	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, 0.35 + pant_lag * 0.05, blend)
 
 
 func _update_secondary_springs(delta: float) -> void:

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Front Upper Arm and Pauldron</title>
+  <g id="front-upper-arm">
+    <!-- Upper sleeve down to rounded elbow cap centered around (82, 95) -->
+    <path d="M70 84 C77 86 82 90 85 95 C85 99 80 100 77 97 C74 94 71 92 68 91 Z"
+          fill="#1f2430" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Right shoulder battered pauldron -->
+    <path d="M67 80 C75 76 84 81 84 91 L72 92 L66 86 Z"
+          fill="#8e97a8" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M71 81 C76 79 80 82 81 86" fill="none" stroke="#c3ccde" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

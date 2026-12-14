@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Front Forearm and Gauntlet</title>
+  <g id="front-forearm">
+    <!-- Forearm sleeve with rounded elbow overlap at (82, 95) -->
+    <path d="M79 93 C83 91 88 96 92 102 L86 107 C82 103 78 99 78 96 C78 94 78.5 93.2 79 93 Z"
+          fill="#1f2430" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Gauntlet cuff & gloved fist -->
+    <path d="M84 98 L91 96 L94 102 L88 106 Z" fill="#636b7a" stroke="#090a0f" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="93" cy="105" r="4.5" fill="#2d3342" stroke="#090a0f" stroke-width="2.4"/>
+  </g>
+</svg>

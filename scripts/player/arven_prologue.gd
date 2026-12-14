@@ -1,11 +1,13 @@
 class_name ArvenPrologue
 extends CharacterBody2D
-## Playable protagonist for the Prologue: articulated one-legged soldier with a 3-phase crutch limp cycle.
+## Articulated 2D puppet controller for Arven: multi-joint crutch limp, squash-stretch, and spring-physics lantern/cloak.
 
 const REST_RIG_Y: float = -8.0
+const REST_RIG_SCALE: float = 0.28
 const REST_TORSO_Y: float = 36.0
-const REST_LEFT_LEG_Y: float = 38.0
+const REST_LEFT_LEG_Y: float = 36.0
 const REST_STUMP_Y: float = 38.0
+const BASE_LIGHT_OFFSET: Vector2 = Vector2(10.0, -4.0)
 
 @export var limp_speed: float = 58.0
 @export var crawl_speed: float = 24.0
@@ -16,14 +18,17 @@ const REST_STUMP_Y: float = 38.0
 @onready var rig_root: Node2D = $VisualRoot/RigRoot
 @onready var cloak_pivot: Node2D = $VisualRoot/RigRoot/CloakPivot
 @onready var back_arm_pivot: Node2D = $VisualRoot/RigRoot/BackArmPivot
-@onready var spear_crutch: Node2D = $VisualRoot/RigRoot/BackArmPivot/SpearCrutch
+@onready var spear_pivot: Node2D = $VisualRoot/RigRoot/BackArmPivot/SpearPivot
+@onready var spear_crutch: Sprite2D = $VisualRoot/RigRoot/BackArmPivot/SpearPivot/SpearCrutch
 @onready var left_leg_pivot: Node2D = $VisualRoot/RigRoot/LeftLegPivot
+@onready var left_knee_pivot: Node2D = $VisualRoot/RigRoot/LeftLegPivot/LeftKneePivot
 @onready var right_stump_pivot: Node2D = $VisualRoot/RigRoot/RightStumpPivot
 @onready var torso_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot
 @onready var helmet_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot/HelmetPivot
 @onready var front_arm_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot
-@onready var lantern_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/LanternPivot
-@onready var lantern_visual: Sprite2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/LanternPivot/LanternVisual
+@onready var front_elbow_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot
+@onready var lantern_pivot: Node2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot/LanternPivot
+@onready var lantern_visual: Sprite2D = $VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot/LanternPivot/LanternVisual
 @onready var lantern_light: PointLight2D = $LanternLight
 @onready var camera: Camera2D = $Camera2D
 
@@ -36,7 +41,13 @@ var _limp_phase: float = 0.0
 var _idle_phase: float = 0.0
 var _flicker_phase: float = 0.0
 var _is_collapsed: bool = false
-var _dust_emitted_this_step: bool = false
+var _dust_armed: bool = false
+var _prev_vel_x: float = 0.0
+var _lantern_angle: float = 0.0
+var _lantern_ang_vel: float = 0.0
+var _cloak_angle: float = 0.0
+var _cloak_ang_vel: float = 0.0
+var _lantern_light_extra_offset: Vector2 = Vector2.ZERO
 var _shake_time: float = 0.0
 var _shake_intensity: float = 0.0
 var _base_camera_offset: Vector2 = Vector2.ZERO
@@ -58,13 +69,15 @@ func _physics_process(delta: float) -> void:
 	if can_move and not _is_collapsed and GameState.current_mode == GameState.Mode.EXPLORATION:
 		dir = Input.get_axis("move_left", "move_right")
 
+	_idle_phase = fposmod(_idle_phase + delta * 2.2, TAU)
+
 	if _is_collapsed:
 		velocity.x = 0.0
 		_apply_collapse_pose(delta)
 	elif dir != 0.0:
 		_facing = signf(dir)
 		visual_root.scale.x = _facing
-		var cycle_speed: float = 7.2 if has_crutch else 5.6
+		var cycle_speed: float = 6.8 if has_crutch else 5.2
 		_limp_phase = fposmod(_limp_phase + delta * cycle_speed, TAU)
 		var stride_factor: float = _apply_limp_pose(delta)
 		var base_speed: float = limp_speed if has_crutch else crawl_speed
@@ -73,7 +86,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		_apply_idle_pose(delta)
 
+	_update_secondary_springs(delta)
 	move_and_slide()
+
+	if has_lantern:
+		lantern_light.global_position = lantern_visual.global_position + _lantern_light_extra_offset
 
 
 func _process(delta: float) -> void:
@@ -96,6 +113,8 @@ func set_lantern_enabled(enabled: bool) -> void:
 	has_lantern = enabled
 	lantern_light.enabled = enabled
 	lantern_visual.visible = enabled
+	if enabled:
+		lantern_light.global_position = lantern_visual.global_position + _lantern_light_extra_offset
 
 
 func set_crutch_equipped(equipped: bool) -> void:
@@ -108,8 +127,9 @@ func set_collapsed(collapsed: bool) -> void:
 
 
 func set_lantern_offset(offset: Vector2, duration: float = 0.5) -> void:
+	var target_extra: Vector2 = offset - BASE_LIGHT_OFFSET
 	var tw: Tween = create_tween()
-	tw.tween_property(lantern_light, "position", offset, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(self, "_lantern_light_extra_offset", target_extra, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func shake(intensity: float, duration: float) -> void:
@@ -128,110 +148,130 @@ func tween_camera_offset(target_offset: Vector2, duration: float) -> void:
 
 
 func _apply_limp_pose(delta: float) -> float:
-	var t: float = _limp_phase / TAU
-	if t < 0.35:
-		_dust_emitted_this_step = false
+	var p: float = _limp_phase
+	var push_wave: float = maxf(0.0, sin(p - 0.55))
+	var stride_factor: float = 0.35 + 1.25 * pow(push_wave, 1.6)
 
-	var stride_factor: float = 1.0
-	var target_rig_y: float = REST_RIG_Y
-	var target_back_arm_rot: float = 0.0
-	var target_left_leg_rot: float = 0.0
-	var target_left_leg_y: float = REST_LEFT_LEG_Y
-	var target_stump_rot: float = 0.0
-	var target_torso_rot: float = 0.0
-	var target_helmet_rot: float = 0.0
-	var target_cloak_rot: float = 0.0
-	var target_front_arm_rot: float = 0.0
+	# Arm & emit step dust once per cycle as the boot lands heavily after push apex
+	if push_wave > 0.65:
+		_dust_armed = true
+	elif _dust_armed and push_wave < 0.12:
+		_dust_armed = false
+		step_dust.restart()
+		step_dust.emitting = true
 
-	if t < 0.35:
-		# Phase 1: Plant broken spear crutch forward, lean weight slightly ahead
-		stride_factor = 0.38
-		target_rig_y = REST_RIG_Y + 0.4
-		target_back_arm_rot = -0.28 if has_crutch else -0.14
-		target_left_leg_rot = 0.14
-		target_stump_rot = 0.06
-		target_torso_rot = 0.11 if has_crutch else 0.18
-		target_helmet_rot = 0.07
-		target_cloak_rot = 0.10
-		target_front_arm_rot = 0.05
-	elif t < 0.72:
-		# Phase 2: Push off crutch, lift & swing sound left leg forward
-		stride_factor = 1.58
-		target_rig_y = REST_RIG_Y - 3.2
-		target_back_arm_rot = 0.20 if has_crutch else 0.12
-		target_left_leg_rot = -0.36
-		target_left_leg_y = REST_LEFT_LEG_Y - 2.0
-		target_stump_rot = -0.16
-		target_torso_rot = -0.02 if has_crutch else 0.08
-		target_helmet_rot = -0.03
-		target_cloak_rot = 0.24
-		target_front_arm_rot = -0.08
-	else:
-		# Phase 3: Heavy landing & weight settle
-		stride_factor = 0.55
-		target_rig_y = REST_RIG_Y + 1.2
-		target_back_arm_rot = -0.04
-		target_left_leg_rot = 0.05
-		target_stump_rot = 0.04
-		target_torso_rot = 0.06
-		target_helmet_rot = 0.04
-		target_cloak_rot = 0.08
-		target_front_arm_rot = 0.02
-		if not _dust_emitted_this_step and t >= 0.74:
-			_dust_emitted_this_step = true
-			step_dust.restart()
-			step_dust.emitting = true
+	# Continuous harmonic kinematics across every joint
+	var lift_wave: float = sin(p - 0.55)
+	var impact_wave: float = maxf(0.0, -sin(p - 0.8))
+	var target_rig_y: float = REST_RIG_Y - maxf(0.0, lift_wave) * 3.6 + impact_wave * 1.6
+	var squash_x: float = REST_RIG_SCALE * (1.0 + impact_wave * 0.05 - maxf(0.0, lift_wave) * 0.03)
+	var squash_y: float = REST_RIG_SCALE * (1.0 - impact_wave * 0.06 + maxf(0.0, lift_wave) * 0.04)
 
-	var blend: float = minf(1.0, 14.0 * delta)
+	var crutch_amp: float = 1.0 if has_crutch else 0.45
+	var target_back_arm_rot: float = (-0.04 - 0.30 * sin(p + 0.4)) * crutch_amp
+	var target_spear_rot: float = -target_back_arm_rot * 0.55
+
+	# Two-segment left leg: hip swings forward while knee tucks then extends to plant
+	var leg_swing: float = sin(p - 0.45)
+	var target_left_leg_rot: float = -0.10 - 0.36 * leg_swing
+	var knee_tuck: float = maxf(0.0, sin(p - 0.1))
+	var target_left_knee_rot: float = 0.14 + 0.58 * knee_tuck - 0.22 * maxf(0.0, sin(p - 1.3))
+	var target_left_leg_y: float = REST_LEFT_LEG_Y - maxf(0.0, leg_swing) * 2.2
+
+	# Severed right stump counter-swings noticeably
+	var target_stump_rot: float = 0.04 + 0.20 * sin(p - 0.45)
+
+	# Torso heave & overlapping helmet lag
+	var target_torso_rot: float = (0.06 if has_crutch else 0.14) + 0.11 * cos(p)
+	var target_torso_y: float = REST_TORSO_Y + sin(p * 2.0) * 1.1
+	var target_helmet_rot: float = 0.03 + 0.09 * cos(p - 0.65)
+
+	# Two-segment front arm steadies the lantern ahead
+	var target_front_arm_rot: float = -0.02 - 0.16 * sin(p - 0.3)
+	var target_front_elbow_rot: float = -0.04 + 0.20 * cos(p - 0.5)
+
+	var blend: float = minf(1.0, 15.0 * delta)
 	rig_root.position.y = lerpf(rig_root.position.y, target_rig_y, blend)
+	rig_root.scale.x = lerpf(rig_root.scale.x, squash_x, blend)
+	rig_root.scale.y = lerpf(rig_root.scale.y, squash_y, blend)
 	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, target_back_arm_rot, blend)
+	spear_pivot.rotation = lerpf(spear_pivot.rotation, target_spear_rot, blend)
 	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, target_left_leg_rot, blend)
 	left_leg_pivot.position.y = lerpf(left_leg_pivot.position.y, target_left_leg_y, blend)
+	left_knee_pivot.rotation = lerpf(left_knee_pivot.rotation, target_left_knee_rot, blend)
 	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, target_stump_rot, blend)
 	right_stump_pivot.position.y = lerpf(right_stump_pivot.position.y, REST_STUMP_Y, blend)
 	torso_pivot.rotation = lerpf(torso_pivot.rotation, target_torso_rot, blend)
-	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y, blend)
+	torso_pivot.position.y = lerpf(torso_pivot.position.y, target_torso_y, blend)
 	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, target_helmet_rot, blend)
-	cloak_pivot.rotation = lerpf(cloak_pivot.rotation, target_cloak_rot, blend)
 	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, target_front_arm_rot, blend)
+	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, target_front_elbow_rot, blend)
 
-	var lantern_sway: float = sin(_limp_phase - 0.9) * 0.16
-	lantern_pivot.rotation = -(torso_pivot.rotation + front_arm_pivot.rotation) + lantern_sway
 	return stride_factor
 
 
 func _apply_idle_pose(delta: float) -> void:
-	_idle_phase = fposmod(_idle_phase + delta * 2.2, TAU)
 	var breath: float = sin(_idle_phase)
+	var breath_lag: float = sin(_idle_phase - 0.6)
 	var blend: float = minf(1.0, 10.0 * delta)
 
 	rig_root.position.y = lerpf(rig_root.position.y, REST_RIG_Y, blend)
-	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, 0.0, blend)
-	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, 0.0, blend)
+	rig_root.scale.x = lerpf(rig_root.scale.x, REST_RIG_SCALE, blend)
+	rig_root.scale.y = lerpf(rig_root.scale.y, REST_RIG_SCALE, blend)
+	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, breath_lag * 0.02, blend)
+	spear_pivot.rotation = lerpf(spear_pivot.rotation, -breath_lag * 0.02, blend)
+	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, -0.02 + breath * 0.015, blend)
 	left_leg_pivot.position.y = lerpf(left_leg_pivot.position.y, REST_LEFT_LEG_Y, blend)
-	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, 0.0, blend)
+	left_knee_pivot.rotation = lerpf(left_knee_pivot.rotation, 0.04 - breath * 0.025, blend)
+	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, breath_lag * 0.025, blend)
 	right_stump_pivot.position.y = lerpf(right_stump_pivot.position.y, REST_STUMP_Y, blend)
-	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.02, blend)
-	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y + breath * 1.2, blend)
-	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, breath * 0.03, blend)
-	cloak_pivot.rotation = lerpf(cloak_pivot.rotation, breath * 0.03, blend)
-	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, breath * 0.02, blend)
-	lantern_pivot.rotation = -(torso_pivot.rotation + front_arm_pivot.rotation) + sin(_idle_phase * 0.8) * 0.06
+	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.03 + breath * 0.025, blend)
+	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y + breath * 1.5, blend)
+	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, breath_lag * 0.04, blend)
+	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, breath * 0.03, blend)
+	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, breath_lag * 0.04, blend)
 
 
 func _apply_collapse_pose(delta: float) -> void:
 	var blend: float = minf(1.0, 11.0 * delta)
-	rig_root.position.y = lerpf(rig_root.position.y, 1.0, blend)
+	rig_root.position.y = lerpf(rig_root.position.y, 2.5, blend)
+	rig_root.scale.x = lerpf(rig_root.scale.x, REST_RIG_SCALE * 1.04, blend)
+	rig_root.scale.y = lerpf(rig_root.scale.y, REST_RIG_SCALE * 0.96, blend)
 	back_arm_pivot.rotation = lerpf(back_arm_pivot.rotation, 0.35, blend)
-	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, -0.45, blend)
+	spear_pivot.rotation = lerpf(spear_pivot.rotation, -0.25, blend)
+	left_leg_pivot.rotation = lerpf(left_leg_pivot.rotation, -0.68, blend)
 	left_leg_pivot.position.y = lerpf(left_leg_pivot.position.y, REST_LEFT_LEG_Y, blend)
-	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, -0.18, blend)
-	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.42, blend)
+	left_knee_pivot.rotation = lerpf(left_knee_pivot.rotation, 0.95, blend)
+	right_stump_pivot.rotation = lerpf(right_stump_pivot.rotation, -0.22, blend)
+	torso_pivot.rotation = lerpf(torso_pivot.rotation, 0.44, blend)
 	torso_pivot.position.y = lerpf(torso_pivot.position.y, REST_TORSO_Y, blend)
-	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, 0.28, blend)
-	cloak_pivot.rotation = lerpf(cloak_pivot.rotation, 0.25, blend)
-	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, 0.35, blend)
-	lantern_pivot.rotation = -(torso_pivot.rotation + front_arm_pivot.rotation)
+	helmet_pivot.rotation = lerpf(helmet_pivot.rotation, 0.30, blend)
+	front_arm_pivot.rotation = lerpf(front_arm_pivot.rotation, 0.25, blend)
+	front_elbow_pivot.rotation = lerpf(front_elbow_pivot.rotation, 0.35, blend)
+
+
+func _update_secondary_springs(delta: float) -> void:
+	var dt: float = minf(delta, 0.05)
+	var accel_x: float = (velocity.x - _prev_vel_x) / maxf(dt, 0.001)
+	_prev_vel_x = velocity.x
+
+	# Lantern damped pendulum (hangs downward + responds to body acceleration & idle breeze)
+	var down_comp: float = -(torso_pivot.rotation + front_arm_pivot.rotation + front_elbow_pivot.rotation)
+	var target_lantern: float = down_comp + sin(_idle_phase * 0.9) * 0.05
+	var lantern_kick: float = clampf(-accel_x * 0.0012 * _facing, -0.45, 0.45)
+	var lantern_torque: float = (target_lantern - _lantern_angle) * 42.0 - _lantern_ang_vel * 4.5 + lantern_kick
+	_lantern_ang_vel += lantern_torque * dt
+	_lantern_angle = clampf(_lantern_angle + _lantern_ang_vel * dt, -0.58, 0.58)
+	lantern_pivot.rotation = _lantern_angle
+
+	# Cloak spring-damper (trails behind speed + soft dungeon draft flutter)
+	var speed_drag: float = clampf(absf(velocity.x) * 0.0028, 0.0, 0.28)
+	var stride_flutter: float = sin(_limp_phase) * (0.08 if absf(velocity.x) > 1.0 else 0.0)
+	var target_cloak: float = speed_drag + stride_flutter + sin(_idle_phase * 1.4) * 0.05
+	var cloak_torque: float = (target_cloak - _cloak_angle) * 32.0 - _cloak_ang_vel * 5.5
+	_cloak_ang_vel += cloak_torque * dt
+	_cloak_angle = clampf(_cloak_angle + _cloak_ang_vel * dt, -0.20, 0.45)
+	cloak_pivot.rotation = _cloak_angle
 
 
 func _create_radial_light_texture() -> GradientTexture2D:

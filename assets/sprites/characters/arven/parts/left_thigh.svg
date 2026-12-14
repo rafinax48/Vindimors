@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+  <title>Arven Part - Left Thigh</title>
+  <g id="left-thigh">
+    <!-- Upper trouser thigh with rounded knee joint cap at (51, 126) -->
+    <path d="M46 111 L58 111 L57 126 C57 130 46 130 46 126 Z"
+          fill="#1b202b" stroke="#090a0f" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M54 114 L54 124" fill="none" stroke="#2d3446" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -18,12 +18,16 @@ guard_intro.json::JSON::-1::1796954952::0::1::::<><><>0<>0<><>::
 arven_body.svg::CompressedTexture2D::331867477519006976::1797247311::1797247780::1::::<><><>0<>0<>bf64938d7bee3da22b22b2bb923acd53<>res://.godot/imported/arven_body.svg-26140ec241dfaaf7245d3a5b271216a2.ctex::
 arven_lantern.svg::CompressedTexture2D::3113005098105582825::1797247312::1797247780::1::::<><><>0<>0<>6c1b9332d46871e991fb454762c10729<>res://.godot/imported/arven_lantern.svg-254f587fd3336fe4a5ad9d39c8a74e99.ctex::
 arven_spear_crutch.svg::CompressedTexture2D::6737733020735967772::1797247311::1797247780::1::::<><><>0<>0<>22b7330b587f632b0c36b5d52103a677<>res://.godot/imported/arven_spear_crutch.svg-db78859c425feade4e55897a7ccac669.ctex::
-::res://assets/sprites/characters/arven/parts/::1797248565
+::res://assets/sprites/characters/arven/parts/::1797251051
 back_arm.svg::CompressedTexture2D::5314142397446675326::1797248563::1797249247::1::::<><><>0<>0<>69979e5fd5fa6d35c28b036e074567b0<>res://.godot/imported/back_arm.svg-f0da9c745cdadc5999c74ffbce9a004d.ctex::
 cloak.svg::CompressedTexture2D::1946362703886985569::1797248562::1797249247::1::::<><><>0<>0<>69c1412daf78081b99ebd352624523ce<>res://.godot/imported/cloak.svg-dd1a040c2e13892841701b95c7a21eba.ctex::
 front_arm.svg::CompressedTexture2D::6410709746342549622::1797248565::1797249247::1::::<><><>0<>0<>68adf13a4d75a6f3402e2f185ff76f21<>res://.godot/imported/front_arm.svg-131342c9c4ccb1ccb55b8814989ef5cd.ctex::
+front_forearm.svg::CompressedTexture2D::4680858600133252123::1797251051::1797251488::1::::<><><>0<>0<>bcc8a5d76d0d2e42cb827d706a1fa820<>res://.godot/imported/front_forearm.svg-8f6141f810d7c166198ec6f665bb6440.ctex::
+front_upper_arm.svg::CompressedTexture2D::3213933997107490655::1797251051::1797251488::1::::<><><>0<>0<>8416879abef7dfc80f2fcd28f0d0dd6c<>res://.godot/imported/front_upper_arm.svg-01cc9f4d31f9719bb4c26149f3a89e7d.ctex::
 helmet.svg::CompressedTexture2D::146482551136330841::1797248564::1797249247::1::::<><><>0<>0<>1a1f99af5ebdb5a91532ec64c09b89f3<>res://.godot/imported/helmet.svg-67a93903d9dd433d47c60cabe271727d.ctex::
 left_leg.svg::CompressedTexture2D::4239409654167479767::1797248563::1797249247::1::::<><><>0<>0<>9ab30d0071de83077dc90214f218af69<>res://.godot/imported/left_leg.svg-66319d01a89d4dfaaa94bcfb0f21e9b1.ctex::
+left_shin.svg::CompressedTexture2D::5218295066428594851::1797251050::1797251488::1::::<><><>0<>0<>4c3ce0f2dd551623e4fb14404a74d265<>res://.godot/imported/left_shin.svg-67ad45316d6128cb85cc368ca1991578.ctex::
+left_thigh.svg::CompressedTexture2D::1225748327313353612::1797251050::1797251488::1::::<><><>0<>0<>552d697c3702c1ae27f8088a0817e3a1<>res://.godot/imported/left_thigh.svg-34ef59fe05888f08cc3ecd12ad94a751.ctex::
 right_stump.svg::CompressedTexture2D::2739315717126661500::1797248563::1797249247::1::::<><><>0<>0<>786c7325f2174dcc8e8354e3649ada78<>res://.godot/imported/right_stump.svg-a1a0610757150e2e84b84ca584904054.ctex::
 torso.svg::CompressedTexture2D::960926785027600338::1797248564::1797249247::1::::<><><>0<>0<>f8b9072545410753d971da4da22d02a9<>res://.godot/imported/torso.svg-303bc45ac604ac9b7694ac80a48cfdeb.ctex::
 ::res://assets/sprites/ui/::1797176747
@@ -37,7 +41,7 @@ soul.tscn::PackedScene::-1::1796955138::0::1::::<><><>0<>0<><>::res://scripts/ba
 ::res://scenes/enemies/::1796954992
 npc_greybox.tscn::PackedScene::-1::1796954992::0::1::::<><><>0<>0<><>::res://scripts/world/npc_interactable.gd
 ::res://scenes/player/::1797174323
-arven_prologue.tscn::PackedScene::-1::1797248672::0::1::::<><><>0<>0<><>::res://scripts/player/arven_prologue.gd<>res://assets/sprites/characters/arven/parts/cloak.svg<>res://assets/sprites/characters/arven/parts/back_arm.svg<>res://assets/sprites/characters/arven/arven_spear_crutch.svg<>res://assets/sprites/characters/arven/parts/left_leg.svg<>res://assets/sprites/characters/arven/parts/right_stump.svg<>res://assets/sprites/characters/arven/parts/torso.svg<>res://assets/sprites/characters/arven/parts/helmet.svg<>res://assets/sprites/characters/arven/parts/front_arm.svg<>res://assets/sprites/characters/arven/arven_lantern.svg
+arven_prologue.tscn::PackedScene::-1::1797251099::0::1::::<><><>0<>0<><>::res://scripts/player/arven_prologue.gd<>res://assets/sprites/characters/arven/parts/cloak.svg<>res://assets/sprites/characters/arven/parts/back_arm.svg<>res://assets/sprites/characters/arven/arven_spear_crutch.svg<>res://assets/sprites/characters/arven/parts/left_thigh.svg<>res://assets/sprites/characters/arven/parts/left_shin.svg<>res://assets/sprites/characters/arven/parts/right_stump.svg<>res://assets/sprites/characters/arven/parts/torso.svg<>res://assets/sprites/characters/arven/parts/helmet.svg<>res://assets/sprites/characters/arven/parts/front_upper_arm.svg<>res://assets/sprites/characters/arven/parts/front_forearm.svg<>res://assets/sprites/characters/arven/arven_lantern.svg
 player.tscn::PackedScene::-1::1797002090::0::1::::<><><>0<>0<><>::res://scripts/player/player.gd<>res://scripts/components/Hitbox.gd
 ::res://scenes/ui/::1797031399
 dialogue_box.tscn::PackedScene::-1::1797176468::0::1::::<><><>0<>0<><>::res://scripts/ui/dialogue_box.gd<>res://assets/sprites/ui/dialogue_ornament_top.svg<>res://assets/sprites/ui/dialogue_ornament_bottom.svg
@@ -61,7 +65,7 @@ HealthComponent.gd::GDScript::5319210041123711337::1796954216::0::1::::HealthCom
 Hitbox.gd::GDScript::2057494733470674247::1796954216::0::1::::Hitbox<>Area2D<><>0<>0<><>::
 Hurtbox.gd::GDScript::9166302501605593568::1797002089::0::1::::Hurtbox<>Area2D<><>0<>0<><>::
 ::res://scripts/player/::1797174523
-arven_prologue.gd::GDScript::2397057888420864646::1797248787::0::1::::ArvenPrologue<>CharacterBody2D<><>0<>0<><>::
+arven_prologue.gd::GDScript::2397057888420864646::1797251162::0::1::::ArvenPrologue<>CharacterBody2D<><>0<>0<><>::
 player.gd::GDScript::2497751779341489246::1797002089::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
 ::res://scripts/states/::1796954743
 State.gd::GDScript::1060187602137115072::1796954207::0::1::::State<>Node<><>0<>0<><>::

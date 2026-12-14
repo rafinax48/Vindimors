@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/cloak.svg" id="2_cloak"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/back_arm.svg" id="3_back_arm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/arven_spear_crutch.svg" id="4_spear"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/left_leg.svg" id="5_left_leg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/right_stump.svg" id="6_right_stump"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/torso.svg" id="7_torso"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/helmet.svg" id="8_helmet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/front_arm.svg" id="9_front_arm"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/arven_lantern.svg" id="10_lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/left_thigh.svg" id="5_left_thigh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/left_shin.svg" id="6_left_shin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/right_stump.svg" id="7_right_stump"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/torso.svg" id="8_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/helmet.svg" id="9_helmet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/front_upper_arm.svg" id="10_front_upper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/parts/front_forearm.svg" id="11_front_forearm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/arven/arven_lantern.svg" id="12_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 26)
@@ -56,54 +58,71 @@ position = Vector2(-16, 7)
 texture = ExtResource("3_back_arm")
 offset = Vector2(16, -7)
 
-[node name="SpearCrutch" type="Sprite2D" parent="VisualRoot/RigRoot/BackArmPivot"]
+[node name="SpearPivot" type="Node2D" parent="VisualRoot/RigRoot/BackArmPivot"]
+position = Vector2(-8, 26)
+
+[node name="SpearCrutch" type="Sprite2D" parent="VisualRoot/RigRoot/BackArmPivot/SpearPivot"]
 visible = false
-position = Vector2(-14, -7)
+position = Vector2(-6, -33)
 rotation = -0.09
 texture = ExtResource("4_spear")
 
 [node name="LeftLegPivot" type="Node2D" parent="VisualRoot/RigRoot"]
-position = Vector2(-8, 38)
+position = Vector2(-8, 36)
 
-[node name="Sprite" type="Sprite2D" parent="VisualRoot/RigRoot/LeftLegPivot"]
-texture = ExtResource("5_left_leg")
-offset = Vector2(8, -38)
+[node name="ThighSprite" type="Sprite2D" parent="VisualRoot/RigRoot/LeftLegPivot"]
+texture = ExtResource("5_left_thigh")
+offset = Vector2(8, -36)
+
+[node name="LeftKneePivot" type="Node2D" parent="VisualRoot/RigRoot/LeftLegPivot"]
+position = Vector2(-1, 10)
+
+[node name="ShinSprite" type="Sprite2D" parent="VisualRoot/RigRoot/LeftLegPivot/LeftKneePivot"]
+texture = ExtResource("6_left_shin")
+offset = Vector2(9, -46)
 
 [node name="RightStumpPivot" type="Node2D" parent="VisualRoot/RigRoot"]
 position = Vector2(8, 38)
 
 [node name="Sprite" type="Sprite2D" parent="VisualRoot/RigRoot/RightStumpPivot"]
-texture = ExtResource("6_right_stump")
+texture = ExtResource("7_right_stump")
 offset = Vector2(-8, -38)
 
 [node name="TorsoPivot" type="Node2D" parent="VisualRoot/RigRoot"]
 position = Vector2(0, 36)
 
 [node name="Sprite" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot"]
-texture = ExtResource("7_torso")
+texture = ExtResource("8_torso")
 offset = Vector2(0, -36)
 
 [node name="HelmetPivot" type="Node2D" parent="VisualRoot/RigRoot/TorsoPivot"]
 position = Vector2(0, -34)
 
 [node name="Sprite" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/HelmetPivot"]
-texture = ExtResource("8_helmet")
+texture = ExtResource("9_helmet")
 offset = Vector2(0, -2)
 
 [node name="FrontArmPivot" type="Node2D" parent="VisualRoot/RigRoot/TorsoPivot"]
 position = Vector2(14, -30)
 
-[node name="Sprite" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot"]
-texture = ExtResource("9_front_arm")
+[node name="UpperArmSprite" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot"]
+texture = ExtResource("10_front_upper")
 offset = Vector2(-14, -6)
 
-[node name="LanternPivot" type="Node2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot"]
-position = Vector2(19, 19)
+[node name="FrontElbowPivot" type="Node2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot"]
+position = Vector2(8, 9)
 
-[node name="LanternVisual" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/LanternPivot"]
+[node name="ForearmSprite" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot"]
+texture = ExtResource("11_front_forearm")
+offset = Vector2(-22, -15)
+
+[node name="LanternPivot" type="Node2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot"]
+position = Vector2(11, 10)
+
+[node name="LanternVisual" type="Sprite2D" parent="VisualRoot/RigRoot/TorsoPivot/FrontArmPivot/FrontElbowPivot/LanternPivot"]
 visible = false
 scale = Vector2(0.785, 0.785)
-texture = ExtResource("10_lantern")
+texture = ExtResource("12_lantern")
 offset = Vector2(0, 27)
 
 [node name="LanternLight" type="PointLight2D" parent="."]
